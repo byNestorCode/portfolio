@@ -4,7 +4,7 @@ import { LayoutGrid, Menu, Search, Home, User, Briefcase, Mail } from "lucide-re
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button } from "@nextui-org/react";
+import { Button } from "@heroui/react";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 export const navigationItems = [
