@@ -20,6 +20,19 @@ interface ProjectCardProps {
     technologies: Technologies[],
 }
 
+function getChipColor(color: string): "accent" | "default" | "success" | "warning" {
+    switch (color) {
+        case "primary":
+            return "accent";
+        case "success":
+            return "success";
+        case "warning":
+            return "warning";
+        default:
+            return "default";
+    }
+}
+
 const ProjectCard: React.FC<ProjectCardProps> = ({ imgUrl, title, subtitle, description, gitUrl, previewUrl, technologies }) => {
 
     const isPreviewDisabled = previewUrl === "/";
@@ -55,11 +68,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imgUrl, title, subtitle, desc
             {/* <SpotlightCard className="custom-spotlight-card mt-3 rounded-b-xl rounded-t-none h-52 flex flex-col" spotlightColor="rgba(0, 229, 255, 0.5)">
                 <h5 className='text-xl font-semibold mb-2'>{title}</h5>
                 <p className='text-[#ADB7BE]'>{description}</p>
-                <Chip
-                    avatar={<Avatar name="JW" src="https://i.pravatar.cc/300?u=a042581f4e29026709d" />}
-                    variant="flat"
-                    className='float-end'
-                >
+                <Chip variant="soft" className='float-end'>
+                    <Avatar size="sm">
+                        <Avatar.Image src="https://i.pravatar.cc/300?u=a042581f4e29026709d" alt="JW" />
+                        <Avatar.Fallback>JW</Avatar.Fallback>
+                    </Avatar>
                     {technologies}
                 </Chip>
             </SpotlightCard> */}
@@ -84,12 +97,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ imgUrl, title, subtitle, desc
                 <div className="flex flex-wrap gap-2 justify-center md:justify-end mt-4">
                     {technologies.map((tech) => (
                         <Chip
-                            avatar={<Avatar name={tech.name} src={tech.logo} />}
                             key={tech.name}
-                            variant="shadow"
+                            variant="primary"
                             size="sm"
-                            color={tech.color as "default"}
+                            color={getChipColor(tech.color)}
+                            className="shadow-md"
                         >
+                            <Avatar size="sm">
+                                <Avatar.Image src={tech.logo} alt={tech.name} />
+                                <Avatar.Fallback>{tech.name.slice(0, 2).toUpperCase()}</Avatar.Fallback>
+                            </Avatar>
                             {tech.name}
                         </Chip>
                     ))}

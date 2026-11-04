@@ -3,7 +3,6 @@ import AboutSection from './components/AboutSection';
 import { Metadata, Viewport } from 'next';
 import ProjectShowcase from './components/ProjectShowcase';
 import FloatingNavbar from "./components/FloatingNavbar";
-import Providers from "./components/Providers";
 import SiteFooter from './components/SiteFooter';
 
 export const metadata: Metadata = {
@@ -105,16 +104,14 @@ export const viewport: Viewport = {
 
 export default function Home() {
   return (
-    <Providers>
-      <main className="relative z-10 flex min-h-screen flex-col overflow-hidden bg-transparent">
-        <FloatingNavbar />
-        <div className="container mx-auto px-4 relative z-10">
-          <HeroShowcase />
-          <AboutSection />
-          <ProjectShowcase />
-          <SiteFooter />
-        </div>
-      </main>
-    </Providers>
+    <main className="relative z-10 flex min-h-screen flex-col overflow-hidden bg-transparent">
+      <FloatingNavbar />
+      <div className="container mx-auto px-4 relative z-10">
+        <HeroShowcase />
+        <AboutSection />
+        <ProjectShowcase />
+        <SiteFooter />
+      </div>
+    </main>
   );
 }

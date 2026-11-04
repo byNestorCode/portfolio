@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@heroui/styles";
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -35,12 +34,6 @@ body {
 
 section {
   scroll-margin-top: 100px;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
 }
 
 .orb-container {

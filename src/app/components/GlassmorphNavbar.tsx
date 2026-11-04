@@ -62,7 +62,7 @@ export default function GlassmorphNavbar() {
     }, []);
 
     return (
-        <nav className={`fixed left-1/2 ${isMobile ? 'top-auto bottom-6' : 'top-0 bottom-auto'} z-50 mt-7 w-11/12 max-w-7xl -translate-x-1/2 rounded-full bg-background/20 p-3 backdrop-blur-lg transition-all duration-300 ease-in-out ${isMobile
+        <nav className={`fixed left-1/2 ${isMobile ? 'top-auto bottom-6' : 'top-0 bottom-auto'} z-50 mt-7 w-11/12 max-w-7xl -translate-x-1/2 rounded-full bg-[#002e7a]/20 p-3 backdrop-blur-lg transition-all duration-300 ease-in-out ${isMobile
             ? (scrolled ? 'w-7/12' : 'w-11/12')
             : (scrolled ? 'w-5/12' : 'w-11/12')
             }`}>
@@ -128,7 +128,7 @@ export default function GlassmorphNavbar() {
 
                 {/* Botón del menú hamburguesa a la derecha en móvil */}
                 <div className="md:hidden">
-                    <Button onClick={() => setIsOpen(!isOpen)}>
+                    <Button onPress={() => setIsOpen(!isOpen)}>
                         <Menu className="size-4" />
                     </Button>
                 </div>
@@ -136,14 +136,14 @@ export default function GlassmorphNavbar() {
 
             {/* Menú móvil expandido */}
             {isOpen && (
-                <div className="absolute bottom-full left-0 mb-3 w-full rounded-xl bg-background/100 backdrop-blur-lg px-6 py-4 shadow-lg transition-all duration-300 ease-in-out md:hidden z-40">
+                <div className="absolute bottom-full left-0 mb-3 w-full rounded-xl bg-[#002e7a] backdrop-blur-lg px-6 py-4 shadow-lg transition-all duration-300 ease-in-out md:hidden z-40">
                     <div className="flex flex-col gap-4">
                         {navigationItems.map((item) => (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsOpen(false)}
-                                className="text-black text-center text-base font-medium tracking-wide hover:text-secondary-50 transition-colors duration-200"
+                                className="text-white text-center text-base font-medium tracking-wide hover:text-cyan-200 transition-colors duration-200"
                             >
                                 {item.title}
                             </Link>
