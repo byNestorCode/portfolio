@@ -103,7 +103,12 @@ const AboutSection = () => {
                         <div className="skills-marquee__track">
                             {[...skills, ...skills].map((skill, index) => (
                                 <span key={`${skill.name}-${index}`} className="skills-marquee__item">
-                                    <img alt="" aria-hidden="true" className="skills-marquee__logo" src={skill.logo} />
+                                    <img
+                                        alt=""
+                                        aria-hidden="true"
+                                        className={`skills-marquee__logo ${skill.logo.includes("cdn.brandfetch.io") ? "rounded-full" : ""}`}
+                                        src={skill.logo}
+                                    />
                                     {skill.name}
                                 </span>
                             ))}

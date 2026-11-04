@@ -32,7 +32,12 @@ function TechnologyPill({ technology }: { technology: Project["technologies"][nu
 
     return (
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${style}`}>
-            <img alt="" aria-hidden="true" className="size-4 shrink-0 object-contain" src={technology.logo} />
+            <img
+                alt=""
+                aria-hidden="true"
+                className={`size-4 shrink-0 object-contain ${technology.logo.includes("cdn.brandfetch.io") ? "rounded-full" : ""}`}
+                src={technology.logo}
+            />
             {technology.name}
         </span>
     );
