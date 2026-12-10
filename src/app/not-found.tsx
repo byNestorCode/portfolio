@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -21,14 +20,39 @@ export default function NotFound() {
             <div aria-hidden="true" className="absolute bottom-[20%] right-[14%] size-1.5 rounded-full bg-violet-200 shadow-[0_0_12px_rgba(221,214,254,0.9)]" />
             <div aria-hidden="true" className="absolute right-[13%] top-[24%] size-1 rounded-full bg-white/80" />
             <div aria-hidden="true" className="absolute bottom-[24%] left-[15%] size-1 rounded-full bg-white/60" />
-            <Image
-              src="/saturno.png"
-              width={180}
-              height={180}
-              alt=""
-              priority
-              className="relative z-10 size-32 drop-shadow-[0_0_36px_rgba(34,211,238,0.28)] sm:size-40"
-            />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 160 160"
+              className="relative z-10 size-44 drop-shadow-[0_0_36px_rgba(34,211,238,0.28)] sm:size-56"
+              fill="none"
+            >
+              <defs>
+                <radialGradient id="planet-surface" cx="32%" cy="25%" r="78%">
+                  <stop offset="0%" stopColor="#9AF5FF" />
+                  <stop offset="38%" stopColor="#35C9E8" />
+                  <stop offset="76%" stopColor="#2461B7" />
+                  <stop offset="100%" stopColor="#14245D" />
+                </radialGradient>
+                <linearGradient id="planet-band" x1="26" y1="55" x2="133" y2="111" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#C4FBFF" stopOpacity=".05" />
+                  <stop offset=".5" stopColor="#B4F5FF" stopOpacity=".55" />
+                  <stop offset="1" stopColor="#A78BFA" stopOpacity=".12" />
+                </linearGradient>
+                <clipPath id="planet-clip">
+                  <circle cx="80" cy="80" r="53" />
+                </clipPath>
+              </defs>
+
+              <circle cx="80" cy="80" r="53" fill="url(#planet-surface)" />
+              <g clipPath="url(#planet-clip)">
+                <path d="M18 59C43 42 68 47 91 59c19 10 37 12 57 2v16c-22 10-41 7-61-3-22-11-43-15-69 2V59Z" fill="url(#planet-band)" />
+                <path d="M20 91c22-14 43-12 63-2 22 11 43 15 61 2v15c-22 13-45 10-67-1-19-10-36-12-57 2V91Z" fill="#9DEEFF" fillOpacity=".16" />
+                <path d="M25 73c18-9 34-8 51 0m9 4c17 7 32 8 49 1M27 109c18-8 32-7 47 0m15 4c14 5 26 5 39-1" stroke="#D4FBFF" strokeOpacity=".54" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M44 34c-12 20-17 42-14 63 3 19 12 36 26 49" stroke="#D9FCFF" strokeOpacity=".2" strokeWidth="1.5" strokeLinecap="round" />
+              </g>
+              <circle cx="80" cy="80" r="53" stroke="#B8F5FF" strokeOpacity=".72" strokeWidth="1.5" />
+              <path d="M47 39c10-7 22-11 35-12" stroke="white" strokeOpacity=".62" strokeWidth="2" strokeLinecap="round" />
+            </svg>
             <span className="absolute bottom-[5%] right-[2%] font-mono text-xs tracking-[0.3em] text-cyan-100/45">
               404
             </span>
