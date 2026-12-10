@@ -14,8 +14,8 @@ export default function NotFound() {
 
         <div className="grid items-center gap-2 px-6 py-10 sm:px-12 sm:py-12 md:grid-cols-[1fr_1.1fr] md:gap-8 md:px-16">
           <div className="relative mx-auto flex aspect-square w-full max-w-[19rem] items-center justify-center md:order-2 md:max-w-[22rem]">
-            <div aria-hidden="true" className="absolute h-[42%] w-[105%] rotate-[-24deg] rounded-[50%] border border-cyan-100/25 shadow-[0_0_24px_rgba(103,232,249,0.08)]" />
-            <div aria-hidden="true" className="absolute h-[57%] w-[118%] rotate-[-24deg] rounded-[50%] border border-dashed border-white/10" />
+            <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[34%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border border-cyan-100/30 shadow-[0_0_24px_rgba(103,232,249,0.1)]" />
+            <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[57%] w-[118%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border border-dashed border-white/10" />
             <div aria-hidden="true" className="absolute left-[17%] top-[23%] size-2 rounded-full bg-cyan-200 shadow-[0_0_14px_rgba(165,243,252,0.9)]" />
             <div aria-hidden="true" className="absolute bottom-[20%] right-[14%] size-1.5 rounded-full bg-violet-200 shadow-[0_0_12px_rgba(221,214,254,0.9)]" />
             <div aria-hidden="true" className="absolute right-[13%] top-[24%] size-1 rounded-full bg-white/80" />
@@ -53,6 +53,16 @@ export default function NotFound() {
               <circle cx="80" cy="80" r="53" stroke="#B8F5FF" strokeOpacity=".72" strokeWidth="1.5" />
               <path d="M47 39c10-7 22-11 35-12" stroke="white" strokeOpacity=".62" strokeWidth="2" strokeLinecap="round" />
             </svg>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20"
+              style={{ clipPath: "inset(50% 0 0)" }}
+            >
+              <div className="absolute left-1/2 top-1/2 h-[34%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border-[6px] border-blue-950/55" />
+              <div className="absolute left-1/2 top-1/2 h-[34%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border-[5px] border-cyan-300/15 blur-[1px]" />
+              <div className="absolute left-1/2 top-1/2 h-[34%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border-2 border-cyan-100/55 shadow-[0_0_10px_rgba(103,232,249,0.25)]" />
+              <div className="absolute left-1/2 top-1/2 h-[34%] w-[88%] -translate-x-1/2 -translate-y-1/2 rotate-[-24deg] rounded-[50%] border border-white/45" />
+            </div>
             <span className="absolute bottom-[5%] right-[2%] font-mono text-xs tracking-[0.3em] text-cyan-100/45">
               404
             </span>
